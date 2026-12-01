@@ -113,13 +113,13 @@
         })
         .join("\n");
 
-      emailFallback.href =
-        "mailto:" +
-        emailRecipient +
-        "?subject=" +
-        encodeURIComponent(emailSubject) +
-        "&body=" +
-        encodeURIComponent(body);
+      var composeUrl = new URL("https://mail.google.com/mail/");
+      composeUrl.searchParams.set("view", "cm");
+      composeUrl.searchParams.set("fs", "1");
+      composeUrl.searchParams.set("to", emailRecipient);
+      composeUrl.searchParams.set("su", emailSubject);
+      composeUrl.searchParams.set("body", body);
+      emailFallback.href = composeUrl.href;
     }
 
     updateEmailFallback();
