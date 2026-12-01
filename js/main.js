@@ -99,8 +99,10 @@
   if (!form || !success) return;
 
   var alertBox = document.getElementById("form-alert");
+  var alertMessage = document.getElementById("form-alert-message");
   var alertList = document.getElementById("form-alert-list");
   var successTitle = document.getElementById("success-title");
+  var submitButton = form.querySelector('button[type="submit"]');
   var fieldOrder = ["name", "address", "phone", "email", "description"];
 
   function clearErrors() {
@@ -114,6 +116,7 @@
       }
     });
     if (alertBox) alertBox.classList.add("hidden");
+    if (alertMessage) alertMessage.textContent = "Please check the fields below.";
     if (alertList) alertList.innerHTML = "";
   }
 
@@ -175,6 +178,7 @@
 
     if (result.errors.length) {
       if (alertBox && alertList) {
+        if (alertMessage) alertMessage.textContent = "Please check the fields below.";
         alertBox.classList.remove("hidden");
         result.errors.forEach(function (entry) {
           var li = document.createElement("li");
@@ -198,9 +202,42 @@
     document.getElementById("success-note").textContent =
       result.values.description || "No note added.";
 
-    form.classList.add("hidden");
-    success.classList.remove("hidden");
-    if (successTitle) successTitle.focus();
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+    }
+
+    fetch("https://formsubmit.co/ajax/admin@precisionmobiledetailing.info", {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" },
+    })
+      .then(function (response) {
+        return response.json().then(function (data) {
+          if (!response.ok || String(data.success).toLowerCase() !== "true") {
+            throw new Error("The request could not be sent.");
+          }
+        });
+      })
+      .then(function () {
+        form.classList.add("hidden");
+        success.classList.remove("hidden");
+        if (successTitle) successTitle.focus();
+      })
+      .catch(function () {
+        if (alertMessage) {
+          alertMessage.textContent =
+            "We couldn't send your request. Please try again or email admin@precisionmobiledetailing.info.";
+        }
+        if (alertList) alertList.innerHTML = "";
+        if (alertBox) alertBox.classList.remove("hidden");
+      })
+      .finally(function () {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = "Request a quote";
+        }
+      });
   });
 
   fieldOrder.forEach(function (field) {

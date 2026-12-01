@@ -66,10 +66,10 @@
           </li>
           <li>
             <p class="step-number">02</p>
-            <h2>A person calls</h2>
+            <h2>We follow up</h2>
             <p>
-              On a live job, the phone number is how a visit gets booked. This demo does not place
-              that call.
+              We will use the phone number you provide to follow up and arrange a look at the
+              property.
             </p>
           </li>
           <li>
@@ -84,15 +84,26 @@
       </aside>
 
       <div class="quote-main">
-        <form class="quote-panel" id="quote-form" novalidate>
+        <form
+          class="quote-panel"
+          id="quote-form"
+          action="https://formsubmit.co/admin@precisionmobiledetailing.info"
+          method="POST"
+          novalidate
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value="New quote request - Precision Christmas Lighting"
+          />
           <div class="form-alert hidden" id="form-alert" role="alert">
-            <p>This request is still empty where it counts.</p>
+            <p id="form-alert-message">Please check the fields below.</p>
             <ul id="form-alert-list"></ul>
           </div>
 
           <p class="hint">
-            Name, address, and phone are required. Email and a short note are optional. Nothing is
-            sent until those three are filled.
+            Name, address, and phone are required. Email and a short note are optional. Your
+            request will be sent to our team by email.
           </p>
 
           <div class="field">
@@ -135,12 +146,12 @@
         <div class="quote-panel success-panel hidden" id="quote-success" role="status">
           <p class="eyebrow">
             <span class="eyebrow-bar" aria-hidden="true"></span>
-            Recorded for this demo
+            Sent to our team
           </p>
-          <h2 id="success-title" tabindex="-1">Request recorded.</h2>
+          <h2 id="success-title" tabindex="-1">Request submitted.</h2>
           <p>
-            Nothing was emailed. These details stay on this page only, so the confirmation is
-            visible. A working desk would use them to book a look at the facade.
+            Thanks for reaching out. We have your request and will follow up using the contact
+            details you provided.
           </p>
           <dl>
             <div class="record">
