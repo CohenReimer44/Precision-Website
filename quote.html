@@ -89,19 +89,12 @@
           id="quote-form"
           action="https://formsubmit.co/cohenreimer44@gmail.com"
           method="POST"
-          novalidate
         >
           <input
             type="hidden"
             name="_subject"
             value="New quote request - Precision Christmas Lighting"
           />
-          <input type="hidden" name="_url" id="form-url" />
-          <input type="hidden" name="_next" id="form-next" />
-          <div class="form-alert hidden" id="form-alert" role="alert">
-            <p id="form-alert-message">Please check the fields below.</p>
-            <ul id="form-alert-list"></ul>
-          </div>
 
           <p class="hint">
             Name, address, and phone are required. Email and a short note are optional. Your
@@ -110,33 +103,44 @@
 
           <div class="field">
             <label for="name">Name <span>(required)</span></label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
-            <p class="field-error hidden" id="name-error"></p>
+            <input id="name" name="name" type="text" autocomplete="name" minlength="2" required />
           </div>
 
           <div class="field">
             <label for="address">Address <span>(required)</span></label>
-            <input id="address" name="address" type="text" autocomplete="street-address" required />
-            <p class="field-error hidden" id="address-error"></p>
+            <input
+              id="address"
+              name="address"
+              type="text"
+              autocomplete="street-address"
+              minlength="5"
+              required
+            />
           </div>
 
           <div class="field-row">
             <div class="field">
               <label for="phone">Phone <span>(required)</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
-              <p class="field-error hidden" id="phone-error"></p>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                pattern="(?=(?:[^0-9]*[0-9]){10})[0-9()+.\s-]+"
+                title="Enter a phone number with at least 10 digits."
+                required
+              />
             </div>
             <div class="field">
               <label for="email">Email <span>(optional)</span></label>
               <input id="email" name="email" type="email" autocomplete="email" />
-              <p class="field-error hidden" id="email-error"></p>
             </div>
           </div>
 
           <div class="field">
             <label for="description">Short description <span>(optional)</span></label>
-            <textarea id="description" name="description"></textarea>
-            <p class="field-error hidden" id="description-error"></p>
+            <textarea id="description" name="description" maxlength="600"></textarea>
             <p class="field-note">
               Roof height, a tree to wrap, a colour you do not want. 600 characters at most.
             </p>
@@ -144,19 +148,6 @@
 
           <button class="btn btn-lg" type="submit">Request a quote</button>
         </form>
-
-        <div class="quote-panel success-panel hidden" id="quote-success" role="status">
-          <p class="eyebrow">
-            <span class="eyebrow-bar" aria-hidden="true"></span>
-            Request received
-          </p>
-          <h2 id="success-title" tabindex="-1">Request submitted.</h2>
-          <p>
-            Thanks for reaching out. We have your request and will follow up using the contact
-            details you provided.
-          </p>
-          <button class="btn btn-lg" id="quote-reset" type="button">Submit another request</button>
-        </div>
       </div>
     </main>
 

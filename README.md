@@ -5,12 +5,11 @@ Marketing site for Precision Christmas Lighting. Plain HTML, CSS, and JavaScript
 ## Pages
 
 - `index.html` — hero, scroll-driven 3D lightbulb stage, work portfolio with Show more, five-step process, quote call to action
-- `quote.html` — quote form with required-field validation and email delivery through FormSubmit
+- `quote.html` — native quote form that posts submissions to FormSubmit
 
 The 3D stage loads Three.js from a CDN (`js/model-scroll.js`) and spins a lightbulb as you scroll.
-The first quote submission triggers a FormSubmit email asking the mailbox owner to verify the
-address. FormSubmit retains submissions for 30 days and provides an archive API for the mailbox
-owner.
+FormSubmit requires the mailbox owner to verify the recipient address before it forwards
+submissions. It retains submissions for 30 days and provides an archive API for the mailbox owner.
 
 ## Run locally
 
