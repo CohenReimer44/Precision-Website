@@ -5,7 +5,7 @@ Marketing site for Precision Christmas Lighting. Plain HTML, CSS, and JavaScript
 ## Pages
 
 - `index.html` — hero, scroll-driven 3D lightbulb stage, work portfolio with Show more, five-step process, quote call to action
-- `quote.html` — native quote form that posts submissions to FormSubmit
+- `quote.html` — native quote form that posts submissions to FormSubmit, with a prefilled email fallback
 
 The 3D stage loads Three.js from a CDN (`js/model-scroll.js`) and spins a lightbulb as you scroll.
 FormSubmit requires the mailbox owner to verify the recipient address before it forwards

@@ -1158,6 +1158,18 @@ textarea {
   line-height: 1.6;
 }
 
+.form-fallback {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.form-fallback a {
+  color: var(--ink);
+  text-underline-offset: 2px;
+}
+
 .field {
   margin-bottom: 1.5rem;
 }

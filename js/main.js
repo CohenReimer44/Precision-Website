@@ -92,4 +92,38 @@
     });
   }
 
+  var quoteForm = document.getElementById("quote-form");
+  var emailFallback = document.getElementById("form-email-fallback");
+
+  if (quoteForm && emailFallback) {
+    var emailFields = [
+      ["Name", "name"],
+      ["Address", "address"],
+      ["Phone", "phone"],
+      ["Email", "email"],
+      ["Short description", "description"],
+    ];
+    var emailSubject = "Quote request - Precision Christmas Lighting";
+    var emailRecipient = "admin@precisionmobiledetailing.info";
+
+    function updateEmailFallback() {
+      var body = emailFields
+        .map(function (field) {
+          return field[0] + ": " + document.getElementById(field[1]).value.trim();
+        })
+        .join("\n");
+
+      emailFallback.href =
+        "mailto:" +
+        emailRecipient +
+        "?subject=" +
+        encodeURIComponent(emailSubject) +
+        "&body=" +
+        encodeURIComponent(body);
+    }
+
+    updateEmailFallback();
+    quoteForm.addEventListener("input", updateEmailFallback);
+  }
+
 })();
