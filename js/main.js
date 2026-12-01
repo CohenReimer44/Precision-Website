@@ -207,15 +207,29 @@
       submitButton.textContent = "Sending...";
     }
 
+    var submission = {};
+    new FormData(form).forEach(function (value, key) {
+      submission[key] = value;
+    });
+    var pageUrl = new URL(window.location.href);
+    pageUrl.search = "";
+    pageUrl.hash = "";
+    submission._url = pageUrl.href;
+
     fetch("https://formsubmit.co/ajax/admin@precisionmobiledetailing.info", {
       method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" },
+      body: JSON.stringify(submission),
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
     })
       .then(function (response) {
         return response.json().then(function (data) {
-          if (!response.ok || String(data.success).toLowerCase() !== "true") {
-            throw new Error("The request could not be sent.");
+          if (!response.ok || !data || String(data.success).toLowerCase() !== "true") {
+            throw new Error(
+              (data && data.message) || "The email service did not accept the request."
+            );
           }
         });
       })
@@ -224,10 +238,15 @@
         success.classList.remove("hidden");
         if (successTitle) successTitle.focus();
       })
-      .catch(function () {
+      .catch(function (error) {
+        console.error("Quote request delivery failed:", error);
         if (alertMessage) {
           alertMessage.textContent =
-            "We couldn't send your request. Please try again or email admin@precisionmobiledetailing.info.";
+            "We couldn't send your request. " +
+            (error && error.message && error.message !== "Failed to fetch"
+              ? error.message
+              : "Check your connection and try again.") +
+            " You can also email admin@precisionmobiledetailing.info.";
         }
         if (alertList) alertList.innerHTML = "";
         if (alertBox) alertBox.classList.remove("hidden");
