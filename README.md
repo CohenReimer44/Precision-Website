@@ -9,7 +9,9 @@ Marketing site for Precision Christmas Lighting. Plain HTML, CSS, and JavaScript
 
 The 3D stage loads Three.js from a CDN (`js/model-scroll.js`) and spins a lightbulb as you scroll.
 FormSubmit requires the mailbox owner to verify the recipient address before it forwards
-submissions. It retains submissions for 30 days and provides an archive API for the mailbox owner.
+submissions. The quote form disables FormSubmit's CAPTCHA and uses a hidden honeypot field for
+basic spam filtering. FormSubmit retains submissions for 30 days and provides an archive API for
+the mailbox owner.
 
 ## Run locally
 
