@@ -105,6 +105,25 @@
   var submitButton = form.querySelector('button[type="submit"]');
   var fieldOrder = ["name", "address", "phone", "email", "description"];
 
+  function setFormRedirects() {
+    var pageUrl = new URL(window.location.href);
+    pageUrl.search = "";
+    pageUrl.hash = "";
+    document.getElementById("form-url").value = pageUrl.href;
+
+    var successUrl = new URL(pageUrl.href);
+    successUrl.searchParams.set("quote_submitted", "1");
+    document.getElementById("form-next").value = successUrl.href;
+  }
+
+  setFormRedirects();
+
+  if (new URLSearchParams(window.location.search).get("quote_submitted") === "1") {
+    form.classList.add("hidden");
+    success.classList.remove("hidden");
+    if (successTitle) successTitle.focus();
+  }
+
   function clearErrors() {
     fieldOrder.forEach(function (field) {
       var input = document.getElementById(field);
@@ -159,16 +178,7 @@
       errors.push(showError("description", "Keep the note under 600 characters."));
     }
 
-    return {
-      errors: errors,
-      values: {
-        name: name,
-        address: address,
-        phone: phone,
-        email: email,
-        description: description,
-      },
-    };
+    return { errors: errors };
   }
 
   form.addEventListener("submit", function (event) {
@@ -194,69 +204,12 @@
       return;
     }
 
-    document.getElementById("success-name").textContent = result.values.name;
-    document.getElementById("success-address").textContent = result.values.address;
-    document.getElementById("success-phone").textContent = result.values.phone;
-    document.getElementById("success-email").textContent =
-      result.values.email || "Not provided";
-    document.getElementById("success-note").textContent =
-      result.values.description || "No note added.";
-
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = "Sending...";
     }
 
-    var submission = {};
-    new FormData(form).forEach(function (value, key) {
-      submission[key] = value;
-    });
-    var pageUrl = new URL(window.location.href);
-    pageUrl.search = "";
-    pageUrl.hash = "";
-    submission._url = pageUrl.href;
-
-    fetch("https://formsubmit.co/ajax/admin@precisionmobiledetailing.info", {
-      method: "POST",
-      body: JSON.stringify(submission),
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-    })
-      .then(function (response) {
-        return response.json().then(function (data) {
-          if (!response.ok || !data || String(data.success).toLowerCase() !== "true") {
-            throw new Error(
-              (data && data.message) || "The email service did not accept the request."
-            );
-          }
-        });
-      })
-      .then(function () {
-        form.classList.add("hidden");
-        success.classList.remove("hidden");
-        if (successTitle) successTitle.focus();
-      })
-      .catch(function (error) {
-        console.error("Quote request delivery failed:", error);
-        if (alertMessage) {
-          alertMessage.textContent =
-            "We couldn't send your request. " +
-            (error && error.message && error.message !== "Failed to fetch"
-              ? error.message
-              : "Check your connection and try again.") +
-            " You can also email admin@precisionmobiledetailing.info.";
-        }
-        if (alertList) alertList.innerHTML = "";
-        if (alertBox) alertBox.classList.remove("hidden");
-      })
-      .finally(function () {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.textContent = "Request a quote";
-        }
-      });
+    form.submit();
   });
 
   fieldOrder.forEach(function (field) {
@@ -275,9 +228,11 @@
   if (resetButton) {
     resetButton.addEventListener("click", function () {
       form.reset();
+      setFormRedirects();
       clearErrors();
       success.classList.add("hidden");
       form.classList.remove("hidden");
+      window.history.replaceState(null, "", window.location.pathname);
       document.getElementById("name").focus();
     });
   }

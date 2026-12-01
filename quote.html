@@ -96,6 +96,8 @@
             name="_subject"
             value="New quote request - Precision Christmas Lighting"
           />
+          <input type="hidden" name="_url" id="form-url" />
+          <input type="hidden" name="_next" id="form-next" />
           <div class="form-alert hidden" id="form-alert" role="alert">
             <p id="form-alert-message">Please check the fields below.</p>
             <ul id="form-alert-list"></ul>
@@ -146,35 +148,13 @@
         <div class="quote-panel success-panel hidden" id="quote-success" role="status">
           <p class="eyebrow">
             <span class="eyebrow-bar" aria-hidden="true"></span>
-            Sent to our team
+            Request received
           </p>
           <h2 id="success-title" tabindex="-1">Request submitted.</h2>
           <p>
             Thanks for reaching out. We have your request and will follow up using the contact
             details you provided.
           </p>
-          <dl>
-            <div class="record">
-              <dt>Name</dt>
-              <dd id="success-name"></dd>
-            </div>
-            <div class="record">
-              <dt>Address</dt>
-              <dd id="success-address"></dd>
-            </div>
-            <div class="record">
-              <dt>Phone</dt>
-              <dd id="success-phone"></dd>
-            </div>
-            <div class="record">
-              <dt>Email</dt>
-              <dd id="success-email"></dd>
-            </div>
-            <div class="record">
-              <dt>Note</dt>
-              <dd id="success-note"></dd>
-            </div>
-          </dl>
           <button class="btn btn-lg" id="quote-reset" type="button">Submit another request</button>
         </div>
       </div>
